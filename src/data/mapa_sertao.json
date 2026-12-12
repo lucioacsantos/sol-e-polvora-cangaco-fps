@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.0-ue5-ready",
+  "regionName": "Sertão Potiguar & Fronteira do Ceará (Junho de 1927)",
+  "startNodeId": "coito_limoeiro",
+  "nodes": [
+    {
+      "id": "coito_limoeiro",
+      "name": "Coito da Fronteira (CE/RN)",
+      "x": 110,
+      "y": 295,
+      "arena": "caatinga",
+      "type": "coito",
+      "waterAvailable": true,
+      "coiteiro": false,
+      "danger": 1,
+      "neighbors": ["estrada_apodi", "acude_barra"],
+      "description": "Acampamento escondido entre juremas na divisa entre Ceará e Rio Grande do Norte. Ponto de partida da marcha a Mossoró."
+    },
+    {
+      "id": "acude_barra",
+      "name": "Açude do Coiteiro",
+      "x": 270,
+      "y": 145,
+      "arena": "caatinga",
+      "type": "suprimento",
+      "waterAvailable": true,
+      "coiteiro": true,
+      "danger": 2,
+      "neighbors": ["coito_limoeiro", "fazenda_sao_sebastiao", "retirada_serra"],
+      "description": "Pequeno açude próximo a uma casa de taipa onde um coiteiro pode fornecer água, cartuchos e notícias sobre as defesas de Mossoró."
+    },
+    {
+      "id": "estrada_apodi",
+      "name": "Grota da Estrada de Apodi",
+      "x": 295,
+      "y": 370,
+      "arena": "caatinga",
+      "type": "estrada",
+      "waterAvailable": false,
+      "coiteiro": false,
+      "danger": 3,
+      "neighbors": ["coito_limoeiro", "fazenda_sao_sebastiao", "entradas_mossoro"],
+      "description": "Passagem estreita cercada de lajedos e mandacarus. Terreno perfeito para emboscar patrulhas avançadas antes que alcancem a cidade."
+    },
+    {
+      "id": "fazenda_sao_sebastiao",
+      "name": "Fazenda São Sebastião",
+      "x": 495,
+      "y": 245,
+      "arena": "caatinga",
+      "type": "marco_historico",
+      "waterAvailable": true,
+      "coiteiro": false,
+      "danger": 2,
+      "neighbors": ["acude_barra", "estrada_apodi", "entradas_mossoro", "mossoro_sao_vicente"],
+      "description": "Ponto histórico às portas de Mossoró. Daqui Lampião redigiu o ultimato exigindo 400 contos de réis ao prefeito Rodolfo Fernandes."
+    },
+    {
+      "id": "entradas_mossoro",
+      "name": "Estrada do Saco (Subúrbios)",
+      "x": 655,
+      "y": 360,
+      "arena": "caatinga",
+      "type": "patrulha",
+      "waterAvailable": false,
+      "coiteiro": false,
+      "danger": 4,
+      "neighbors": ["estrada_apodi", "fazenda_sao_sebastiao", "mossoro_sao_vicente"],
+      "description": "Acesso sul a Mossoró. Piquetes de moradores armados e soldados vigiam a estrada sob o céu nublado de junho."
+    },
+    {
+      "id": "mossoro_sao_vicente",
+      "name": "Mossoró — Igreja de São Vicente",
+      "x": 795,
+      "y": 215,
+      "arena": "mossoro",
+      "type": "climax",
+      "waterAvailable": false,
+      "coiteiro": false,
+      "danger": 5,
+      "neighbors": ["fazenda_sao_sebastiao", "entradas_mossoro", "retirada_serra"],
+      "description": "O coração da Resistência de 13 de Junho de 1927. Trincheiras fecham a praça e atiradores ocupam a torre da Igreja de São Vicente."
+    },
+    {
+      "id": "retirada_serra",
+      "name": "Passagem da Serra (Retirada)",
+      "x": 545,
+      "y": 85,
+      "arena": "caatinga",
+      "type": "retirada",
+      "waterAvailable": true,
+      "coiteiro": false,
+      "danger": 3,
+      "neighbors": ["mossoro_sao_vicente", "acude_barra"],
+      "description": "Trilha pedregosa de escape rumo ao interior do Ceará após o confronto em Mossoró."
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#1e150e" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="/icon-cordel.svg" />
+    <title>Sol e Pólvora — Capítulo I: A Resistência em Mossoró (1927)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Three.js Canvas Container -->
+      <div id="canvas-container"></div>
+
+      <!-- Bluetooth Controller Connected Indicator -->
+      <div id="gamepad-status-pill" class="gamepad-pill hidden">
+        🎮 Controle Bluetooth (Xbox) Ativo
+      </div>
+
+      <!-- Portrait Orientation Helper for Android Phones -->
+      <div id="rotate-hint" class="rotate-hint">
+        <span>📱 Para melhor experiência no FPS, gire o Android para a horizontal (paisagem).</span>
+        <button id="btn-dismiss-rotate" class="btn-cordel small">OK</button>
+      </div>
+
+      <!-- Title / Splash Screen -->
+      <div id="screen-title" class="screen active">
+        <div class="woodcut-frame title-card">
+          <div class="cordel-badge">CAPÍTULO I • JUNHO DE 1927 • RIO GRANDE DO NORTE</div>
+          <h1 class="game-title">SOL E PÓLVORA</h1>
+          <p class="game-subtitle">A Resistência em Mossoró</p>
+          <div class="title-divider">✦ ✦ ✦</div>
+          <p class="title-synopsis">
+            Junho de 1927. Guiado pelo plano de Massilon Leite, o bando de <strong>Virgulino Ferreira — o Lampião</strong> —
+            cruza a fronteira do Rio Grande do Norte rumo à próspera cidade de <strong>Mossoró</strong>.
+            Comande a marcha pelo Sertão em <em>estratégia por turnos</em> e enfrente as trincheiras e volantes
+            em <em>combate FPS tático</em>.
+          </p>
+          <div class="title-actions">
+            <button id="btn-start-campaign" class="btn-cordel primary">
+              Iniciar Campanha Histórica (Turnos + FPS)
+            </button>
+            <div class="title-secondary-row">
+              <button id="btn-inspect-mossoro" class="btn-cordel">
+                Explorar Cenário: Mossoró (1927)
+              </button>
+              <button id="btn-inspect-caatinga" class="btn-cordel">
+                Explorar Cenário: Grota da Caatinga
+              </button>
+              <button id="btn-quick-fps" class="btn-cordel accent">
+                Combate Rápido FPS (Mossoró)
+              </button>
+            </div>
+          </div>
+          <div class="title-footer">
+            Protótipo Web + Android (Touch &amp; Controle Xbox Bluetooth) • Dados Portáveis para UE5
+          </div>
+        </div>
+      </div>
+
+      <!-- Turn-Based Strategy Map Overlay -->
+      <div id="screen-strategy" class="screen">
+        <header class="strategy-topbar woodcut-bar">
+          <div class="topbar-left">
+            <span class="chapter-tag">CAP. I — MOSSORÓ, 1927</span>
+            <span id="hud-turn-info" class="turn-pill">Turno 1 • Manhã • 11 de Junho</span>
+          </div>
+          <div class="topbar-resources">
+            <div class="res-item" title="Água nos cantis (afeta estamina no FPS)">
+              <span class="res-icon">💧</span>
+              <span class="res-label">Água</span>
+              <strong id="res-water">80%</strong>
+            </div>
+            <div class="res-item" title="Munição de rifle e revólver (.44 / 7mm)">
+              <span class="res-icon">⛨</span>
+              <span class="res-label">Munição</span>
+              <strong id="res-ammo">64</strong>
+            </div>
+            <div class="res-item" title="Moral do bando de Lampião">
+              <span class="res-icon">★</span>
+              <span class="res-label">Moral</span>
+              <strong id="res-morale">85%</strong>
+            </div>
+            <div class="res-item" title="Nível de alerta das Volantes e Defensores">
+              <span class="res-icon">⚑</span>
+              <span class="res-label">Alerta</span>
+              <strong id="res-alert">25%</strong>
+            </div>
+          </div>
+          <div class="topbar-right">
+            <button id="btn-back-title" class="btn-cordel small">Menu</button>
+          </div>
+        </header>
+
+        <div class="strategy-body">
+          <!-- Interactive Sertão Map -->
+          <section class="map-panel woodcut-frame">
+            <div class="map-header">
+              <h2>Mapa do Sertão Potiguar — Junho de 1927</h2>
+              <span id="map-objective-text" class="objective-banner">
+                Objetivo: Avançar até a Fazenda São Sebastião e enviar a carta a Mossoró.
+              </span>
+            </div>
+            <div id="sertao-map-wrapper">
+              <svg id="sertao-map-svg" viewBox="0 0 920 500" preserveAspectRatio="xMidYMid meet"></svg>
+            </div>
+            <div class="map-legend">
+              <span><i class="dot dot-band"></i> Bando de Lampião</span>
+              <span><i class="dot dot-volante"></i> Patrulha / Defesa</span>
+              <span><i class="dot dot-target"></i> Objetivo Histórico</span>
+              <span><i class="dot dot-visited"></i> Local Visitado</span>
+            </div>
+          </section>
+
+          <!-- Right Sidebar: Location Actions + Band Roster -->
+          <aside class="strategy-sidebar">
+            <div class="woodcut-frame panel-box">
+              <h3 id="selected-node-title">Coito de Limoeiro</h3>
+              <p id="selected-node-desc" class="node-desc"></p>
+              <div id="selected-node-tags" class="node-tags"></div>
+              <div id="node-actions" class="action-buttons"></div>
+            </div>
+
+            <div class="woodcut-frame panel-box">
+              <h3>Bando de Lampião (1927)</h3>
+              <div id="band-roster-list" class="roster-list"></div>
+            </div>
+
+            <div class="woodcut-frame panel-box log-box">
+              <h3>Crônica da Marcha</h3>
+              <div id="campaign-log" class="campaign-log"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Cordel Narrative Event Modal -->
+      <div id="modal-event" class="modal hidden">
+        <div class="woodcut-frame event-card">
+          <div class="event-header">
+            <span id="event-date" class="cordel-badge">11 DE JUNHO DE 1927</span>
+            <h2 id="event-title">Título do Evento</h2>
+          </div>
+          <div class="event-content">
+            <div id="event-portrait-wrap" class="event-portrait-wrap">
+              <img id="event-portrait" src="" alt="Retrato em Xilogravura" />
+              <span id="event-speaker" class="speaker-caption">Lampião</span>
+            </div>
+            <div class="event-text-wrap">
+              <p id="event-body"></p>
+              <blockquote id="event-quote" class="cordel-quote hidden"></blockquote>
+            </div>
+          </div>
+          <div id="event-choices" class="event-choices"></div>
+        </div>
+      </div>
+
+      <!-- FPS HUD Overlay -->
+      <div id="screen-fps" class="screen">
+        <!-- Top Compass & Battle Status -->
+        <div class="fps-topbar">
+          <div id="fps-battle-banner" class="fps-banner">
+            <strong id="fps-arena-name">Mossoró — Praça de São Vicente</strong>
+            <span id="fps-battle-objective">Romper as trincheiras ou sobreviver ao fogo cruzado</span>
+          </div>
+          <div class="fps-counters">
+            <span id="fps-obj-progress" class="counter-pill objective hidden">Objetivos: 0/4</span>
+            <span id="fps-enemies-left" class="counter-pill enemy">Inimigos: 0</span>
+            <span id="fps-allies-alive" class="counter-pill ally">Bando: 0</span>
+            <span id="fps-squad-order" class="counter-pill order">Ordem: SEGUIR</span>
+          </div>
+        </div>
+
+        <!-- 3D Projected Objective Waypoint Marker -->
+        <div id="fps-waypoint" class="fps-waypoint hidden">
+          <span class="wp-diamond">◆</span>
+          <span id="fps-waypoint-label" class="wp-label">Objetivo</span>
+          <span id="fps-waypoint-dist" class="wp-dist">0m</span>
+        </div>
+
+        <!-- Contextual Interior Interaction Prompt ([F] / USAR / Xbox X) -->
+        <div id="fps-interact-prompt" class="fps-interact-prompt hidden">
+          <strong>[F]</strong> <span id="fps-interact-text">Interagir</span>
+        </div>
+
+        <!-- Crosshair -->
+        <div id="fps-crosshair" class="crosshair">
+          <span class="ch-line top"></span>
+          <span class="ch-line bottom"></span>
+          <span class="ch-line left"></span>
+          <span class="ch-line right"></span>
+          <span class="ch-dot"></span>
+        </div>
+
+        <!-- Hitmarker & Damage Vignette -->
+        <div id="fps-hitmarker" class="hitmarker"></div>
+        <div id="fps-damage-vignette" class="damage-vignette"></div>
+
+        <!-- Squad Command Feedback / Kill Feed -->
+        <div id="fps-feed" class="fps-feed"></div>
+
+        <!-- Bottom HUD -->
+        <div class="fps-bottom">
+          <div class="fps-vitals woodcut-hud">
+            <div class="vital-row">
+              <span>SAÚDE</span>
+              <div class="bar-track"><div id="fps-hp-bar" class="bar-fill hp"></div></div>
+              <strong id="fps-hp-val">100</strong>
+            </div>
+            <div class="vital-row">
+              <span>FÔLEGO</span>
+              <div class="bar-track"><div id="fps-stamina-bar" class="bar-fill stamina"></div></div>
+              <strong id="fps-water-tag">💧 80%</strong>
+            </div>
+          </div>
+
+          <div class="fps-orders-bar woodcut-hud">
+            <span><strong>[1-4]</strong> Armas</span>
+            <span><strong>[F]</strong> Interagir</span>
+            <span><strong>[F1-F4]</strong> Ordens ao Bando</span>
+            <span><strong>[G]</strong> Retirar-se</span>
+          </div>
+
+          <div class="fps-weapon woodcut-hud">
+            <div id="fps-weapon-name" class="weapon-name">Winchester .44 "Papo Amarelo"</div>
+            <div class="ammo-readout">
+              <strong id="fps-mag-ammo">10</strong>
+              <span class="ammo-sep">/</span>
+              <span id="fps-reserve-ammo">40</span>
+            </div>
+            <div id="fps-reload-hint" class="reload-hint">R: Recarregar • Botão Dir.: Mira Metálica</div>
+          </div>
+        </div>
+
+        <!-- Mobile Touch Controls Overlay (Auto-hidden when Xbox Bluetooth controller is connected) -->
+        <div id="mobile-touch-hud" class="mobile-touch-hud">
+          <div id="touch-look-zone" class="touch-look-zone"></div>
+
+          <!-- Top-left Mobile Quick Controls -->
+          <div class="touch-top-actions">
+            <button id="tbtn-pause" class="tbtn small">☰ Pausa</button>
+            <button id="tbtn-orders" class="tbtn small">★ Bando</button>
+            <button id="tbtn-lean" class="tbtn small">↔ Lean</button>
+          </div>
+
+          <div id="touch-orders-drawer" class="touch-orders-drawer hidden">
+            <button id="torder-seguir" class="tbtn small">Seguir</button>
+            <button id="torder-segurar" class="tbtn small">Segurar</button>
+            <button id="torder-avancar" class="tbtn small">Avançar</button>
+            <button id="torder-cessar" class="tbtn small">Cessar Fogo</button>
+            <button id="torder-retirar" class="tbtn small danger">Retirar-se</button>
+          </div>
+
+          <!-- Left Virtual Joystick -->
+          <div id="touch-stick-zone" class="touch-stick-zone">
+            <div class="touch-stick-ring">
+              <div id="touch-stick-knob" class="touch-stick-knob"></div>
+            </div>
+          </div>
+
+          <!-- Right Combat Buttons -->
+          <div class="touch-right-pad">
+            <button id="tbtn-ads" class="tbtn action">MIRA</button>
+            <button id="tbtn-weapon" class="tbtn action">ARMA</button>
+            <button id="tbtn-interact" class="tbtn action">USAR</button>
+            <button id="tbtn-reload" class="tbtn action">REC</button>
+            <button id="tbtn-crouch" class="tbtn action">AGACHAR</button>
+            <button id="tbtn-jump" class="tbtn action">PULAR</button>
+            <button id="tbtn-fire" class="tbtn fire">ATIRAR</button>
+          </div>
+        </div>
+
+        <!-- Pointer Lock / Pause / Inspect Banner -->
+        <div id="fps-lock-overlay" class="fps-lock-overlay">
+          <div class="woodcut-frame lock-card">
+            <h2 id="lock-title">Pronto para o Combate</h2>
+            <p id="lock-desc">
+              Clique ou toque abaixo para entrar em primeira pessoa (suporta Teclado/Mouse, Touch ou Controle Xbox Bluetooth).
+            </p>
+            <div class="controls-grid">
+              <div><strong>Mover:</strong> WASD / Analógico Esq.</div>
+              <div><strong>Mirar:</strong> Mouse / Analógico Dir.</div>
+              <div><strong>Atirar:</strong> Clique Esq. / RT</div>
+              <div><strong>Mira Metálica:</strong> Clique Dir. / LT</div>
+              <div><strong>Agachar / Pular:</strong> C / B • Espaço / A</div>
+              <div><strong>Recarregar / Usar:</strong> R ou F / X • Arma: 1-4 / Y</div>
+              <div><strong>Inclinar (Lean):</strong> Q-E / LB-RB</div>
+              <div><strong>Ordens ao Bando:</strong> F1-F4 / D-Pad</div>
+            </div>
+            <div class="lock-actions">
+              <button id="btn-resume-fps" class="btn-cordel primary">Entrar em Primeira Pessoa (A)</button>
+              <button id="btn-exit-fps" class="btn-cordel">Voltar ao Mapa / Menu</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Post-Battle Debriefing Modal -->
+        <div id="fps-result-overlay" class="fps-lock-overlay hidden">
+          <div class="woodcut-frame lock-card">
+            <div class="cordel-badge" id="result-badge">FIM DO CONFRONTO</div>
+            <h2 id="result-title">Resultado da Batalha</h2>
+            <p id="result-summary"></p>
+            <div id="result-stats" class="result-stats"></div>
+            <div class="lock-actions">
+              <button id="btn-continue-after-fps" class="btn-cordel primary">Continuar Campanha</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

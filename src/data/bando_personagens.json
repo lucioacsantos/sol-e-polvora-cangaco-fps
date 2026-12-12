@@ -1,0 +1,170 @@
+{
+  "schemaVersion": "1.0-ue5-ready",
+  "chapter": "Capítulo I — A Resistência em Mossoró (Junho de 1927)",
+  "bandMembers": [
+    {
+      "id": "lampiao",
+      "name": "Lampião (Virgulino Ferreira)",
+      "role": "Líder do Bando",
+      "weaponId": "winchester44",
+      "maxHp": 100,
+      "accuracy": 0.85,
+      "isPlayer": true,
+      "portrait": "lampiao",
+      "appearance": {
+        "hatColor": "#7a4a24",
+        "hatTrim": "#d9a441",
+        "coatColor": "#8c5830",
+        "scarfColor": "#a82424",
+        "pantsColor": "#5c4028",
+        "skinColor": "#b8825a",
+        "hasGlasses": true,
+        "hatStars": true
+      },
+      "bio": "Estrategista temido do Sertão. Em junho de 1927, decide marchar sobre Mossoró para exigir resgate."
+    },
+    {
+      "id": "sabino",
+      "name": "Sabino Gomes",
+      "role": "Lugar-Tenente • Fogo de Cobertura",
+      "weaponId": "mauser7mm",
+      "maxHp": 110,
+      "accuracy": 0.72,
+      "isPlayer": false,
+      "portrait": "sabino",
+      "appearance": {
+        "hatColor": "#6e4220",
+        "hatTrim": "#c99a3e",
+        "coatColor": "#7d4f2a",
+        "scarfColor": "#2e5e4e",
+        "pantsColor": "#4f3723",
+        "skinColor": "#a9724c",
+        "hasGlasses": false,
+        "hatStars": true
+      },
+      "bio": "Veterano de confiança de Lampião, mantém a disciplina do grupo sob fogo intenso."
+    },
+    {
+      "id": "massilon",
+      "name": "Massilon Leite",
+      "role": "Articulador • Flanqueador",
+      "weaponId": "winchester44",
+      "maxHp": 95,
+      "accuracy": 0.74,
+      "isPlayer": false,
+      "portrait": "massilon",
+      "appearance": {
+        "hatColor": "#87532a",
+        "hatTrim": "#d9a441",
+        "coatColor": "#6e4728",
+        "scarfColor": "#b87a1e",
+        "pantsColor": "#543b24",
+        "skinColor": "#c08c63",
+        "hasGlasses": false,
+        "hatStars": true
+      },
+      "bio": "Conhecedor das rotas potiguares e idealizador da investida sobre Mossoró."
+    },
+    {
+      "id": "jararaca",
+      "name": "Jararaca (José Leite)",
+      "role": "Vanguarda • Batedor",
+      "weaponId": "winchester44",
+      "maxHp": 90,
+      "accuracy": 0.68,
+      "isPlayer": false,
+      "portrait": "jararaca",
+      "appearance": {
+        "hatColor": "#633b1d",
+        "hatTrim": "#bfa15c",
+        "coatColor": "#82522d",
+        "scarfColor": "#7c2d2d",
+        "pantsColor": "#4a3320",
+        "skinColor": "#9d6844",
+        "hasGlasses": false,
+        "hatStars": false
+      },
+      "bio": "Jovem cabra destemido da vanguarda; sua história ficaria para sempre marcada em Mossoró."
+    },
+    {
+      "id": "colchete",
+      "name": "Colchete",
+      "role": "Vanguarda • Assalto",
+      "weaponId": "revolver38",
+      "maxHp": 90,
+      "accuracy": 0.65,
+      "isPlayer": false,
+      "portrait": "jararaca",
+      "appearance": {
+        "hatColor": "#734623",
+        "hatTrim": "#c99a3e",
+        "coatColor": "#704829",
+        "scarfColor": "#3c4f6b",
+        "pantsColor": "#4c3522",
+        "skinColor": "#b07b54",
+        "hasGlasses": false,
+        "hatStars": false
+      },
+      "bio": "Combatente aguerrido da linha de frente durante o avanço às trincheiras da cidade."
+    }
+  ],
+  "enemyArchetypes": [
+    {
+      "id": "defensor_trincheira",
+      "name": "Defensor de Mossoró",
+      "faction": "resistencia",
+      "weaponId": "winchester44",
+      "maxHp": 85,
+      "accuracy": 0.52,
+      "speed": 3.4,
+      "aggression": 0.45,
+      "appearance": {
+        "hatColor": "#d6c59c",
+        "hatTrim": "#5c4a32",
+        "coatColor": "#dfd6c1",
+        "scarfColor": "#4c5a6b",
+        "pantsColor": "#595246",
+        "skinColor": "#c4946c",
+        "style": "militia"
+      }
+    },
+    {
+      "id": "soldado_volante",
+      "name": "Soldado da Volante",
+      "faction": "volante",
+      "weaponId": "mauser7mm",
+      "maxHp": 100,
+      "accuracy": 0.62,
+      "speed": 4.0,
+      "aggression": 0.68,
+      "appearance": {
+        "hatColor": "#6b6246",
+        "hatTrim": "#3b3524",
+        "coatColor": "#7d7452",
+        "scarfColor": "#47412e",
+        "pantsColor": "#5c553b",
+        "skinColor": "#b4825c",
+        "style": "volante"
+      }
+    },
+    {
+      "id": "oficial_resistencia",
+      "name": "Comandante da Torre",
+      "faction": "resistencia",
+      "weaponId": "mauser7mm",
+      "maxHp": 125,
+      "accuracy": 0.72,
+      "speed": 3.6,
+      "aggression": 0.55,
+      "appearance": {
+        "hatColor": "#3e463a",
+        "hatTrim": "#d9a441",
+        "coatColor": "#5b6352",
+        "scarfColor": "#8c2c2c",
+        "pantsColor": "#40453a",
+        "skinColor": "#c99b76",
+        "style": "officer"
+      }
+    }
+  ]
+}

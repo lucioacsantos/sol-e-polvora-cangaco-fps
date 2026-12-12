@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "1.0-ue5-ready",
+  "events": [
+    {
+      "id": "intro_marcha",
+      "date": "11 DE JUNHO DE 1927",
+      "title": "A Proposta de Massilon Leite",
+      "speaker": "Massilon Leite",
+      "portrait": "massilon",
+      "body": "Na sombra seca do coito na fronteira, Massilon Leite desenha no chão de barro o caminho até Mossoró — cidade rica do sal e do algodão. Sabino Gomes alerta que a praça pode reagir com ferro e fogo, mas o bando precisa de recursos para manter a força no Sertão.",
+      "quote": "\"Capitão Virgulino, Mossoró tem dinheiro nos cofres e pouca tropa fixa. Se entrarmos rápido, levamos o resgate antes da Volante chegar.\"",
+      "choices": [
+        {
+          "label": "Marcha rápida pela estrada principal (+10 Moral, +10 Alerta)",
+          "effects": { "morale": 10, "alert": 10 },
+          "log": "Lampião ordenou marcha firme rumo às terras de Mossoró."
+        },
+        {
+          "label": "Avançar com cautela e batedores (-5 Alerta, -5 Água)",
+          "effects": { "alert": -5, "water": -5 },
+          "log": "Jararaca seguiu à frente vigiando rastros de patrulha."
+        }
+      ]
+    },
+    {
+      "id": "carta_400_contos",
+      "date": "12 DE JUNHO DE 1927",
+      "title": "A Carta dos 400 Contos de Réis",
+      "speaker": "Lampião (Virgulino Ferreira)",
+      "portrait": "lampiao",
+      "body": "Acampados na Fazenda São Sebastião, a poucos quilômetros de Mossoró, o bando intercepta um portador. É a hora de enviar o bilhete histórico ao prefeito Rodolfo Fernandes exigindo 400 contos de réis para poupar a cidade.",
+      "quote": "\"Seu Coronel Rodolfo, estando eu aqui perto, venho pedir que me mande 400 contos de réis. Não vindo essa quantia, entrarei aí amanhã.\"",
+      "choices": [
+        {
+          "label": "Enviar o ultimato imediato e preparar o cerco (+10 Moral, prepara assalto)",
+          "effects": { "morale": 10, "alert": 15, "flag": "carta_enviada" },
+          "log": "A carta chegou às mãos de Rodolfo Fernandes. Em resposta, Mossoró recusou pagar e cavou trincheiras!"
+        },
+        {
+          "label": "Enviar a carta e mandar batedores observar a Igreja de São Vicente (-5 Água, vantagem tática em Mossoró)",
+          "effects": { "water": -5, "alert": 5, "flag": "carta_enviada", "flag2": "reconhecimento_mossoro" },
+          "log": "O ultimato foi recusado, mas o bando mapeou as posições dos defensores na torre de São Vicente."
+        }
+      ]
+    },
+    {
+      "id": "encontro_coiteiro",
+      "date": "12 DE JUNHO DE 1927",
+      "title": "O Coiteiro do Açude",
+      "speaker": "Coiteiro do Sertão",
+      "portrait": "coiteiro",
+      "body": "À beira do açude, um fazendeiro conhecido do bando traz cantis cheios e caixas de cartuchos .44, mas avisa com voz baixa: o prefeito Rodolfo Fernandes convocou cidadãos, abriu trincheiras nas esquinas e posicionou atiradores nas torres das igrejas.",
+      "quote": "\"Capitão, Mossoró não vai abrir porteira. Estão todos entrincheirados com fuzil e bala sobrando.\"",
+      "choices": [
+        {
+          "label": "Reabastecer água e munição com o coiteiro (+25 Água, +24 Munição)",
+          "effects": { "water": 25, "ammo": 24, "flag": "coiteiro_visitado" },
+          "log": "O bando encheu os cantis e reforçou as cartucheiras no açude."
+        },
+        {
+          "label": "Pegar só a água e exigir silêncio sobre a rota (+20 Água, -10 Alerta)",
+          "effects": { "water": 20, "alert": -10, "flag": "coiteiro_visitado" },
+          "log": "O bando seguiu discreto após reabastecer os cantis."
+        }
+      ]
+    },
+    {
+      "id": "batalha_mossoro_intro",
+      "date": "13 DE JUNHO DE 1927 • TARDE CHUVOSA",
+      "title": "A Resistência em Mossoró",
+      "speaker": "Rodolfo Fernandes (Defesa da Cidade)",
+      "portrait": "defensor",
+      "body": "O céu fecha sobre Mossoró em 13 de junho. Quando as colunas do bando avançam rumo à Praça de São Vicente, os sinos param e o fogo irrompe das trincheiras de sacos de areia e da torre da igreja. A resistência popular surpreende pela ferocidade!",
+      "quote": "\"Mossoró não se rende! Fogo das trincheiras e da torre de São Vicente!\"",
+      "choices": [
+        {
+          "label": "Avançar em combate FPS contra a Praça de São Vicente!",
+          "effects": { "startBattle": "mossoro" },
+          "log": "O bando entrou em fogo fechado contra as trincheiras da Igreja de São Vicente!"
+        }
+      ]
+    },
+    {
+      "id": "pos_mossoro_retirada",
+      "date": "13 DE JUNHO DE 1927 • ANOITECER",
+      "title": "Sob Chuva e Pólvora: A Retirada",
+      "speaker": "Sabino Gomes",
+      "portrait": "sabino",
+      "body": "A resistência em Mossoró provou ser mais dura do que Massilon previra. As torres e trincheiras castigaram a vanguarda — historicamente, Colchete caiu no combate e Jararaca ficou ferido. Agora, reforços policiais se aproximam e o bando precisa romper rumo à Passagem da Serra.",
+      "quote": "\"Capitão, a cidade segurou firme e vem tropa de fora! Precisamos ganhar a Caatinga pela Passagem da Serra antes da noite fechar!\"",
+      "choices": [
+        {
+          "label": "Seguir para a Passagem da Serra e concluir a retirada",
+          "effects": { "flag": "mossoro_concluido" },
+          "log": "Objetivo atualizado: alcançar a Passagem da Serra ao norte para escapar do cerco."
+        }
+      ]
+    },
+    {
+      "id": "epilogo_capitulo1",
+      "date": "JUNHO DE 1927 — FIM DO CAPÍTULO I",
+      "title": "Lições de Mossoró • A História Continua",
+      "speaker": "Lampião (Virgulino Ferreira)",
+      "portrait": "lampiao",
+      "body": "O bando cruza a Passagem da Serra de volta ao abrigo da Caatinga. O episódio de 13 de junho de 1927 entra para a história como a lendária Resistência de Mossoró — o dia em que uma cidade sertaneja enfrentou Lampião de frente. Para o bando, a derrota tática ensina uma lição que moldará os anos seguintes no Sertão.",
+      "quote": "\"Mossoró mostrou dente de ferro... mas o Sertão é grande, e nossa sina ainda tem muita légua pela frente.\"\n\n[Próximo Capítulo da Evolução Histórica: 1929–1930 — A chegada de Maria Bonita e os cercos no Raso da Catarina]",
+      "choices": [
+        {
+          "label": "Continuar explorando o mapa / jogar novamente",
+          "effects": { "flag": "campanha_finalizada" },
+          "log": "Capítulo I (Resistência em Mossoró, 1927) concluído com sucesso!"
+        }
+      ]
+    }
+  ]
+}

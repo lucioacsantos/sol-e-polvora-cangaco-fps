@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="72" fill="#1e150e"/>
+  <rect x="24" y="24" width="464" height="464" rx="52" fill="#ecd8ae" stroke="#c99438" stroke-width="10"/>
+  <!-- Cangaceiro Half-Moon Hat Emblem -->
+  <path d="M84 295 Q256 108 428 295 L382 316 Q256 248 130 316 Z" fill="#1e150e"/>
+  <path d="M158 214 Q256 124 354 214 L340 250 Q256 202 172 250 Z" fill="#9c381f" stroke="#1e150e" stroke-width="8"/>
+  <polygon points="256,154 268,184 300,184 274,202 284,234 256,214 228,234 238,202 212,184 244,184" fill="#ecd8ae"/>
+  <!-- Crossed Rifles Silhouette -->
+  <line x1="120" y1="395" x2="392" y2="335" stroke="#1e150e" stroke-width="18" stroke-linecap="round"/>
+  <line x1="392" y1="395" x2="120" y2="335" stroke="#1e150e" stroke-width="18" stroke-linecap="round"/>
+  <text x="256" y="454" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="42" fill="#1e150e">MOSSORÓ 1927</text>
+</svg>
